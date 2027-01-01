@@ -7,7 +7,7 @@ import axios from "axios";
 import { Modal } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import Alert from 'react-bootstrap/Alert';
-const API = "http://localhost:5000";
+const API = "https://access-path.onrender.com";
 
 export default function Location({setRoutes , preferences,isLoggedIn,setPreferences,setJourney,setHandleJourney,setSelectedRoute}) {
 
