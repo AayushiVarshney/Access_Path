@@ -371,8 +371,6 @@
     background:linear-gradient(90deg, rgba(241,251,242,0.97) 0%, rgba(241,251,242,0.85) 42%, rgba(241,251,242,0.1) 75%), url("./hero_image2.jpeg") ;
      background-size:cover;
     background-position:right center;
-    /* -webkit-mask-image: linear-gradient(to right, transparent, black 40%);
-    mask-image: linear-gradient(to right, transparent, black 40%); */
 }
 
 @media (max-width: 768px) {

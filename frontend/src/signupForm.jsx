@@ -24,9 +24,6 @@ export default function SignupForm() {
             return;
         }
         
-
-        
-
         try {
         
             const response = await fetch(
@@ -98,9 +95,6 @@ navigate("/");
 
         return (
             <>
-          
-            
-            
         <Form noValidate onSubmit={handleSignup}>
             <Form.Group className="mb-3">
                 <Form.Label>Full Name</Form.Label>
@@ -117,7 +111,6 @@ navigate("/");
         setErrors(prev => ({ ...prev, name: "" }));
     }}
 />
-
 
                 </div>
                 <Form.Control.Feedback type="invalid" className="d-block">
@@ -140,8 +133,6 @@ navigate("/");
         setErrors(prev => ({ ...prev, email: "" }));
     }}
 />
-
-
                 </div>
                 <Form.Control.Feedback type="invalid" className="d-block">
     {errors.email}
@@ -163,8 +154,6 @@ navigate("/");
         setErrors(prev => ({ ...prev, password: "" }));
     }}
 />
-
-
                 </div>
                 <Form.Control.Feedback type="invalid" className="d-block">
     {errors.password}
@@ -186,8 +175,6 @@ navigate("/");
         setErrors(prev => ({ ...prev, confirmPassword: "" }));
     }}
 />
-
-
                 </div>
                 <Form.Control.Feedback type="invalid" className="d-block">
     {errors.confirmPassword}

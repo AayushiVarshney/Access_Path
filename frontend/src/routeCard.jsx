@@ -1,6 +1,7 @@
 import './routesCard.css';
 import { GiPathDistance } from "react-icons/gi";
 import { MdAccessTime } from "react-icons/md";
+import { TiTick } from "react-icons/ti";
 
 const formatDistance = (distance) => {
   if (distance < 1000) {
@@ -34,9 +35,8 @@ export default function RouteCard({ route, onClick , selected }) {
 console.log("RAW DIS :" , route.distance);
 console.log("Time : " , route.duration);
 console.log("Card route:", route);
-const { distance = 0, duration = 0 } = route?.properties?.summary || {};
-const km = (distance / 1000).toFixed(1);
-const minutes = Math.round(duration / 60);
+
+
   return (
     <div className="route-card">
 
@@ -62,10 +62,6 @@ const minutes = Math.round(duration / 60);
 
       <div className="route-info">
 
-       
-
-
-
         <div className="info">
           <h3><GiPathDistance style={{fontSize:"20px" , color:"#ec4808"}}/>&nbsp;&nbsp;{formatDistance(route.distance)}</h3>
           <p>Distance</p>
@@ -84,7 +80,7 @@ const minutes = Math.round(duration / 60);
     {route.preferenceMatches.length > 0 ? (
         route.preferenceMatches.map((match, index) => (
             <span key={index} className="match-badge">
-                ✓ {match}
+                <TiTick/> {match}
             </span>
         ))
     ) : (
@@ -108,7 +104,7 @@ const minutes = Math.round(duration / 60);
     className={`select-route-btn ${selected ? "selected" : ""}`}
     onClick={onClick}
 >
-    {selected ? "Route Selected ✓" : "Select Route"}
+    {selected ? "Route Selected" : "Select Route"}
 </button>
 
     </div>

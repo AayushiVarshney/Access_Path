@@ -2,7 +2,7 @@ const axios = require('axios');
 
 const getAccessibilityData = async (routeCoordinates) => {
     try {
-        // Sample points along the route
+        
         const step = Math.max(1, Math.floor(routeCoordinates.length / 20));
 
         const samplePoints = routeCoordinates.filter(

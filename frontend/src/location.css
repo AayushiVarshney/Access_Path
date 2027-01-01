@@ -468,9 +468,6 @@
 
 
 
-
-
-
 .btn-close:focus,
 .btn-close:focus-visible {
     box-shadow: none !important;
@@ -591,7 +588,7 @@
     }
 }
 
-/* Completely remove the white Location container */
+
 .location.hero-location-box {
     background: transparent !important;
     background-color: transparent !important;
@@ -610,7 +607,7 @@
     gap: 15px;
 }
 
-/* Input wrapper */
+
 .location.hero-location-box .location-form {
     flex: 1;
     min-width: 0;

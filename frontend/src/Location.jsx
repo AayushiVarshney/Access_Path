@@ -4,11 +4,10 @@ import { FaLocationDot } from "react-icons/fa6";
 import Button from 'react-bootstrap/Button';
 import { useState , useEffect,useRef } from "react";
 import axios from "axios";
-import { Modal, ModalBody, ModalFooter } from "react-bootstrap";
+import { Modal } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import Alert from 'react-bootstrap/Alert';
-import Accessbility from "./Accessibility";
-
+const API = "http://localhost:5000";
 
 export default function Location({setRoutes , preferences,isLoggedIn,setPreferences,setJourney,setHandleJourney,setSelectedRoute}) {
 
@@ -35,7 +34,7 @@ const fetchSuggestions = (query) => {
 
     searchTimer.current = setTimeout(async () => {
         try {
-            const response = await axios.get("https://access-path.onrender.com/api/places", {
+            const response = await axios.get(`${API}/api/places`, {
                 params: { q: query }
             });
             setSuggestions(response.data);
@@ -75,7 +74,7 @@ const handleSelectSuggestion = (suggestion) => {
     // a clicked suggestion is already a real place
     if (!destinationCoordinates) {
         try {
-            const res = await axios.get("https://access-path.onrender.com/api/places", {
+            const res = await axios.get(`${API}/api/places`, {
                 params: { q: destination.trim() }
             });
             const words = destination.toLowerCase().split(/[\s,]+/).filter(Boolean);
@@ -129,7 +128,7 @@ const handleJourney = async () => {
         let coords = destinationCoordinates;
 
         if (!coords) {
-    const search = await axios.get("https://access-path.onrender.com/api/places", {
+    const search = await axios.get(`${API}/api/places`, {
         params: { q: destination, latitude, longitude }
     });
     const place = search.data[0];
@@ -141,8 +140,8 @@ const handleJourney = async () => {
     }
     coords = { longitude: place.longitude, latitude: place.latitude };
 }
-
-        const response = await axios.get("https://access-path.onrender.com/api/routes", {
+console.log("pref:", preferences);
+        const response = await axios.get(`${API}/api/routes`, {
             params: {
                 latitude,
                 longitude,

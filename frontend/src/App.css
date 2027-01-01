@@ -189,3 +189,7 @@
     border-right-color: var(--border);
   }
 }
+.toast.app-toast {
+    background-color: #53f094 !important;
+    color: black !important;
+}

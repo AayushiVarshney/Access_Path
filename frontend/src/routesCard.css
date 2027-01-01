@@ -162,8 +162,6 @@ width:350px;
   background: #14532d;
 }
 
-
-/* Main route card */
 .route-card {
     background: white;
     border: 1px solid #dce5e1;
@@ -179,7 +177,6 @@ width:350px;
     box-sizing: border-box;
 }
 
-/* Select Route button */
 .select-route-btn {
     width: 100%;
     min-height: 65px;
@@ -199,7 +196,6 @@ width:350px;
     background-color: #4ce983;
 }
 
-/* Selected button */
 .select-route-btn.selected {
     border: 2px solid #048c26;
     background-color: #4ce983;

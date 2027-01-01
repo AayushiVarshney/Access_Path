@@ -1,10 +1,8 @@
 import RouteCard from './routeCard';
 import './routes.css';
-import { useState ,useEffect} from 'react';
+import {useEffect} from 'react';
 
 export default function RouteComparison({routes,selectedRoute,setSelectedRoute}) {
-
-  
 
 const fastestRoute = routes.length > 0
     ? routes.reduce((fastest, current) =>
@@ -24,24 +22,18 @@ const shortestRoute = routes.length > 0
     )
     : null;
   const formattedRoutes = routes.map((route, index) => ({
-    fastest: route === fastestRoute,
-shortest: route === shortestRoute,
-preferenceMatches:
-    route.accessibility?.preferenceMatches ?? [],
-
-unavailablePreferences:
-    route.accessibility?.unavailablePreferences ?? [],
     id: index + 1,
     title: `Route ${index + 1}`,
+    fastest: route === fastestRoute,
+    shortest: route === shortestRoute,
     distance: route.properties.summary.distance,
-    duration:route.properties.summary.duration,
-    score: route.accessibility?.score ?? null,
-confidence: route.accessibility?.confidence ?? "Unknown",
-reasons: route.accessibility?.reasons ?? [],
-    recommended: false,
+    duration: route.properties.summary.duration,
     geometry: route.geometry,
-    preferences:[]
+    preferenceMatches: route.preferenceMatches ?? [],
+    unavailablePreferences: route.unavailablePreferences ?? [],
+    recommended: false
 }));
+console.log("MATCH:", routes[0]?.preferenceMatches, routes[0]?.unavailablePreferences);
 useEffect(() => {
     setSelectedRoute(null);
 }, [routes, setSelectedRoute]);

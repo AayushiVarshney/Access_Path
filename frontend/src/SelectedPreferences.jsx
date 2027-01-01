@@ -1,7 +1,11 @@
 import Button from "react-bootstrap/Button";
 import "./selectedPreferences.css";
+import { AiOutlinePlus } from "react-icons/ai";
+import { FaWheelchair } from "react-icons/fa";
+import { TiTick } from "react-icons/ti";
+import { GiPencil } from "react-icons/gi";
 
-export default function SelectedPreferences({ preferences, setJourney, handleJourney }) {
+export default function SelectedPreferences({ preferences, setJourney }) {
 
     const preferenceLabels = {
         "avoid-stairs": "Avoid stairs",
@@ -19,7 +23,7 @@ export default function SelectedPreferences({ preferences, setJourney, handleJou
 
             <div className="preferences-header">
                 <div className="preferences-heading">
-                    <div className="preferences-icon">♿</div>
+                    <div className="preferences-icon"><FaWheelchair /></div>
 
                     <div>
                         <h5>Your Accessibility Preferences</h5>
@@ -38,14 +42,14 @@ export default function SelectedPreferences({ preferences, setJourney, handleJou
                     <div className="selected-preference-list">
                         {preferences.map((item) => (
                             <span key={item} className="selected-preference">
-                                <span className="preference-check">✓</span>
+                                <span className="preference-check"><TiTick style={{fontSize:"20px"}} /></span>
                                 {preferenceLabels[item] || item}
                             </span>
                         ))}
                     </div>
                 ) : (
                     <div className="no-preferences">
-                        <span>＋</span>
+                        <span><AiOutlinePlus /></span>
                         <p>No accessibility preferences selected yet.</p>
                     </div>
                 )}
@@ -61,7 +65,7 @@ export default function SelectedPreferences({ preferences, setJourney, handleJou
                     className="edit-preferences-btn"
                     onClick={() => setJourney(true)}
                 >
-                    ✎ &nbsp; Edit Preferences
+                    <GiPencil /> &nbsp; Edit Preferences
                 </Button>
             </div>
 

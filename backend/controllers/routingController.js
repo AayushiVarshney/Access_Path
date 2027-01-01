@@ -1,7 +1,8 @@
 const getRoutes = require("../services/routingService");
-// const calculateAccessibilityScore = require("../services/accessibilityServices");
+const axios = require("axios");
 
 const generateRoutes = async (req, res) => {
+    console.log("pref : " , req.query.preferences);
     try {
         const {
             latitude,
@@ -82,10 +83,40 @@ const generateRoutes = async (req, res) => {
             )
             : null;
 
-        const scoredRoutes = routes.map(route => ({
-            ...route,
-            
-        }));
+       const wants = p => selectedPreferences.includes(p);
+
+// option: [OpenStreetMap tag, value, text on card]
+const osmChecks = {
+    "prefer-ramps": ["ramp", "yes", "Prefer Ramps (some mapped)"],
+    "tactile-paving": ["tactile_paving", "yes", "Tactile Paving (some mapped)"],
+    "well-lit-routes": ["lit", "yes", "Well Lit Routes (some sections)"],
+    "visual-crossing-signals": ["crossing", "traffic_signals", "Visual Crossing Signals (some mapped)"]
+};
+const osmWanted = Object.keys(osmChecks).filter(wants);
+
+const scoredRoutes = routes.map(route => {
+    const extras = route.properties.extras || {};
+    const ways = (extras.waytypes ?? extras.waytype)?.values;
+    const steep = extras.steepness?.values;
+    const surface = extras.surface?.values;
+console.log("Stairs check:", ways ? ways.map(w => w[2]) : "NO DATA");
+    const passed = {
+        "avoid-stairs": ways && ways.every(([, , t]) => t !== 8),
+        "avoid-steep-slopes": steep && steep.every(([, , s]) => Math.abs(s) <= 2),
+        "prefer-smooth-surfaces": surface && surface.every(([, , s]) => [1, 3, 4].includes(s)),
+        "shorter-routes": route === shortestRoute
+    };
+
+    const label = p => p.split("-")
+        .map(word => word[0].toUpperCase() + word.slice(1))
+        .join(" ");
+
+    return {
+        ...route,
+        preferenceMatches: selectedPreferences.filter(p => passed[p]).map(label),
+        unavailablePreferences: selectedPreferences.filter(p => !passed[p]).map(label)
+    };
+});
 
         
 

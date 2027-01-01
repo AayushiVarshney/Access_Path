@@ -2,14 +2,11 @@ import "./accessbility.css";
 import AccessCards from "./accessCards"
 import { Gi3dStairs } from "react-icons/gi";
 import { FaWheelchair } from "react-icons/fa6";
-import { PiWaveTriangleLight } from "react-icons/pi";
+import { PiWaveTriangleLight , PiTrafficSignal } from "react-icons/pi";
 import { TbGridDots } from "react-icons/tb";
 import { MdWaves } from "react-icons/md";
-import { PiTrafficSignal } from "react-icons/pi";
 import { HiOutlineLightBulb } from "react-icons/hi";
 import { LiaRouteSolid } from "react-icons/lia";
-import { useState } from "react";
-import Button from 'react-bootstrap/Button';
 
 export default function Accessbility({preferences , setPreferences}) {
     

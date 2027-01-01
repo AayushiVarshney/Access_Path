@@ -1,5 +1,5 @@
 import "./About.css";
-import {LuUsers,LuSettings2,LuRoute,LuHeart,LuTarget,LuMapPin,LuArrowRight,LuAccessibility, LuEye,LuEar,LuFootprints,LuLeaf} from "react-icons/lu";
+import {LuUsers,LuSettings2,LuRoute,LuHeart,LuTarget,LuMapPin,LuArrowRight,LuAccessibility,LuEar,LuFootprints,LuLeaf} from "react-icons/lu";
 import Navbar from "./navbar"
 import { FaBlind } from "react-icons/fa";
 import { FaWheelchairMove } from "react-icons/fa6";
@@ -31,7 +31,6 @@ export default function About({isLoggedIn , setIsLoggedIn}) {
     const audiences = [
         { icon: <LuAccessibility />, title: "Wheelchair Users" },
         { icon: <LuUsers />, title: "Elderly People" },
-        { icon: <LuEye />, title: "Visually Impaired" },
         { icon: <LuEar />, title: "Hearing Impaired" },
         { icon: <LuFootprints />, title: "Everyday Pedestrians" }
     ];
@@ -95,8 +94,7 @@ export default function About({isLoggedIn , setIsLoggedIn}) {
                 <div>
                     <h2>Our Mission</h2>
                     <p>
-                        To make navigation more inclusive by helping
-                        everyone choose routes according to their needs.
+                        To make navigation more inclusive by helping everyone choose routes according to their needs.
                     </p>
                 </div>
             </section>
@@ -153,8 +151,7 @@ export default function About({isLoggedIn , setIsLoggedIn}) {
                     <h2>A World Without Barriers.</h2>
 
                     <p>
-                        We envision a world where accessibility
-                        is a part of every journey, not an exception.
+                        We envision a world where accessibility is a part of every journey, not an exception.
                     </p>
                 </div>
 
