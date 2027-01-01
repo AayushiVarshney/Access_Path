@@ -8,20 +8,24 @@ import { GiConfirmed } from "react-icons/gi";
 import "./signup.css";
 import { useNavigate } from 'react-router-dom';
 
+
 export default function SignupForm() {
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [error , setError] = useState({});
+    const [showToast, setShowToast] = useState(false);
  const navigate = useNavigate();
     const handleSignup = async (e) => {
         e.preventDefault();
-
-        if (password !== confirmPassword) {
-            alert("Passwords do not match!");
+        if(!validateForm()){
             return;
         }
+        
+
+        
 
         try {
         
@@ -48,14 +52,10 @@ export default function SignupForm() {
             }
 
             localStorage.setItem('token', data.token);
-            localStorage.setItem(
-                'user',
-                JSON.stringify(data.user)
-            );
+localStorage.setItem('user', JSON.stringify(data.user));
 
-            // alert("Signup successful!");
-            navigate("/");
-           window.location.reload();
+sessionStorage.setItem("signupSuccess", "true");
+navigate("/");
 
         } catch (error) {
             console.log("Signup error:", error);
@@ -63,14 +63,64 @@ export default function SignupForm() {
         }
     };
 
+    const validateForm = () => {
+    const newErrors = {};
+
+    if (!name.trim()) {
+        newErrors.name = "Please enter your full name.";
+    }
+
+    if (!email.trim()) {
+        newErrors.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        newErrors.email = "Please enter a valid email address.";
+    }
+
+    if (!password) {
+        newErrors.password = "Please enter a password.";
+    } else if (
+        !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(password)
+    ) {
+        newErrors.password =
+            "Password must contain 8 characters, uppercase, lowercase, number and special character.";
+    }
+
+    if (!confirmPassword) {
+        newErrors.confirmPassword = "Please confirm your password.";
+    } else if (password !== confirmPassword) {
+        newErrors.confirmPassword = "Passwords do not match.";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+};
+
         return (
-        <Form onSubmit={handleSignup}>
+            <>
+          
+            
+            
+        <Form noValidate onSubmit={handleSignup}>
             <Form.Group className="mb-3">
                 <Form.Label>Full Name</Form.Label>
                 <div className="inputWrap">
                     <span className="fieldIcon"><MdOutlineDriveFileRenameOutline /></span>
-                    <Form.Control type="text" placeholder="Enter your full name" className="email"
-                        value={name} onChange={(e) => setName(e.target.value)} required />
+                    <Form.Control
+    type="text"
+    placeholder="Enter your full name"
+    className="email"
+    value={name}
+    isInvalid={!!errors.name}
+    onChange={(e) => {
+        setName(e.target.value);
+        setErrors(prev => ({ ...prev, name: "" }));
+    }}
+/>
+
+<Form.Control.Feedback type="invalid">
+    {errors.name}
+</Form.Control.Feedback>
                 </div>
             </Form.Group>
 
@@ -78,8 +128,21 @@ export default function SignupForm() {
                 <Form.Label>Email address</Form.Label>
                 <div className="inputWrap">
                     <span className="fieldIcon"><LuMail /></span>
-                    <Form.Control type="email" placeholder="name@example.com" className="email"
-                        value={email} onChange={(e) => setEmail(e.target.value)} required />
+                    <Form.Control
+    type="email"
+    placeholder="name@example.com"
+    className="email"
+    value={email}
+    isInvalid={!!errors.email}
+    onChange={(e) => {
+        setEmail(e.target.value);
+        setErrors(prev => ({ ...prev, email: "" }));
+    }}
+/>
+
+<Form.Control.Feedback type="invalid">
+    {errors.email}
+</Form.Control.Feedback>
                 </div>
             </Form.Group>
 
@@ -87,8 +150,21 @@ export default function SignupForm() {
                 <Form.Label>Password</Form.Label>
                 <div className="inputWrap">
                     <span className="fieldIcon"><RiLockPasswordFill /></span>
-                    <Form.Control type="password" placeholder="Enter your password" className="email"
-                        value={password} onChange={(e) => setPassword(e.target.value)} required />
+                  <Form.Control
+    type="password"
+    placeholder="Enter your password"
+    className="email"
+    value={password}
+    isInvalid={!!errors.password}
+    onChange={(e) => {
+        setPassword(e.target.value);
+        setErrors(prev => ({ ...prev, password: "" }));
+    }}
+/>
+
+<Form.Control.Feedback type="invalid">
+    {errors.password}
+</Form.Control.Feedback>
                 </div>
             </Form.Group>
 
@@ -96,12 +172,26 @@ export default function SignupForm() {
                 <Form.Label>Confirm Password</Form.Label>
                 <div className="inputWrap">
                     <span className="fieldIcon"><GiConfirmed /></span>
-                    <Form.Control type="password" placeholder="Confirm your password" className="email"
-                        value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
+                   <Form.Control
+    type="password"
+    placeholder="Confirm your password"
+    className="email"
+    value={confirmPassword}
+    isInvalid={!!errors.confirmPassword}
+    onChange={(e) => {
+        setConfirmPassword(e.target.value);
+        setErrors(prev => ({ ...prev, confirmPassword: "" }));
+    }}
+/>
+
+<Form.Control.Feedback type="invalid">
+    {errors.confirmPassword}
+</Form.Control.Feedback>
                 </div>
             </Form.Group>
 
             <Button variant="success" type="submit">Signup</Button>
         </Form>
+        </>
     );
 }
