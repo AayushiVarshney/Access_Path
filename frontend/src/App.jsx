@@ -13,7 +13,7 @@ function App() {
     );
 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/test')
+        axios.get('https://access-path.onrender.com/api/test')
             .then(response => {
                 console.log(response.data);
             })

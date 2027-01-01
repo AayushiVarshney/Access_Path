@@ -35,7 +35,7 @@ const fetchSuggestions = (query) => {
 
     searchTimer.current = setTimeout(async () => {
         try {
-            const response = await axios.get("http://localhost:5000/api/places", {
+            const response = await axios.get("https://access-path.onrender.com/api/places", {
                 params: { q: query }
             });
             setSuggestions(response.data);
@@ -75,7 +75,7 @@ const handleSelectSuggestion = (suggestion) => {
     // a clicked suggestion is already a real place
     if (!destinationCoordinates) {
         try {
-            const res = await axios.get("http://localhost:5000/api/places", {
+            const res = await axios.get("https://access-path.onrender.com/api/places", {
                 params: { q: destination.trim() }
             });
             const words = destination.toLowerCase().split(/[\s,]+/).filter(Boolean);
@@ -129,7 +129,7 @@ const handleJourney = async () => {
         let coords = destinationCoordinates;
 
         if (!coords) {
-    const search = await axios.get("http://localhost:5000/api/places", {
+    const search = await axios.get("https://access-path.onrender.com/api/places", {
         params: { q: destination, latitude, longitude }
     });
     const place = search.data[0];
@@ -142,7 +142,7 @@ const handleJourney = async () => {
     coords = { longitude: place.longitude, latitude: place.latitude };
 }
 
-        const response = await axios.get("http://localhost:5000/api/routes", {
+        const response = await axios.get("https://access-path.onrender.com/api/routes", {
             params: {
                 latitude,
                 longitude,
