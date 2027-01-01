@@ -143,7 +143,7 @@ navigate("/");
 
 
                 </div>
-                <Form.Control.Feedback type="invalid">
+                <Form.Control.Feedback type="invalid" className="d-block">
     {errors.email}
 </Form.Control.Feedback>
             </Form.Group>
