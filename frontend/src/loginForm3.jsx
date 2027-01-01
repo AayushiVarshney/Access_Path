@@ -5,7 +5,7 @@ import "./loginForm3.css";
 import { LuMail } from "react-icons/lu";
 import { RiLockPasswordFill } from "react-icons/ri";
 
-export default function LoginForm3() {
+export default function LoginForm3({setIsLoggedIn}) {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -59,6 +59,7 @@ export default function LoginForm3() {
                 'user',
                 JSON.stringify(data.user)
             );
+            setIsLoggedIn(true);
 
             // alert("Login successful!");
            sessionStorage.setItem("loginSuccess", "true");

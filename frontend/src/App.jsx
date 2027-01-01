@@ -77,7 +77,7 @@ return (
         <Routes>
             <Route
                 path="/login"
-                element={<Login_signup />}
+                element={<Login_signup setIsLoggedIn={setIsLoggedIn} />}
             />
 
             <Route

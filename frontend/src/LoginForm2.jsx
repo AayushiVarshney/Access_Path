@@ -6,7 +6,7 @@ import Button from "react-bootstrap/Button";
 import LoginForm3 from "./loginForm3";
 import SignupForm from "./signupForm";
 
-export default function LoginForm2() {
+export default function LoginForm2({setIsLoggedIn}) {
     const [option, setOption] = useState("login");
 
     return (
@@ -29,7 +29,7 @@ export default function LoginForm2() {
             </div>
 
             <div className="form">
-                {option === "login" ? <LoginForm3 /> : <SignupForm />}
+                {option === "login" ? <LoginForm3 setIsLoggedIn={setIsLoggedIn} /> : <SignupForm setIsLoggedIn={setIsLoggedIn} />}
             </div>
         </div>
     );
