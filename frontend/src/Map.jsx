@@ -224,6 +224,27 @@ console.log("Total route : " , routes.length);
 
 
             </MapContainer>
+            <div style={{ position: "relative" }}>
+    <MapContainer /* keep your props as they are */>
+        {/* keep everything inside as it is */}
+    </MapContainer>
+
+    <div style={{
+        position: "absolute", top: 10, right: 10, zIndex: 1000,
+        background: "white", color: "black", padding: "8px 12px",
+        borderRadius: 8, boxShadow: "0 2px 6px rgba(0,0,0,0.3)"
+    }}>
+        {routes.map((_, i) => (
+            <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{
+                    width: 20, height: 5,
+                    background: ["#d51d1d", "#16a34a", "#f97316"][i]
+                }} />
+                Route {i + 1}
+            </div>
+        ))}
+    </div>
+</div>
 
             <div className="navigation-controls">
     {!isNavigating ? (
