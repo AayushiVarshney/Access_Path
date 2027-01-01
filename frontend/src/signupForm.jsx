@@ -120,7 +120,7 @@ navigate("/");
 
 
                 </div>
-                <Form.Control.Feedback type="invalid">
+                <Form.Control.Feedback type="invalid" className="d-block">
     {errors.name}
 </Form.Control.Feedback>
             </Form.Group>
@@ -166,7 +166,7 @@ navigate("/");
 
 
                 </div>
-                <Form.Control.Feedback type="invalid">
+                <Form.Control.Feedback type="invalid" className="d-block">
     {errors.password}
 </Form.Control.Feedback>
             </Form.Group>
@@ -189,7 +189,7 @@ navigate("/");
 
 
                 </div>
-                <Form.Control.Feedback type="invalid">
+                <Form.Control.Feedback type="invalid" className="d-block">
     {errors.confirmPassword}
 </Form.Control.Feedback>
             </Form.Group>
