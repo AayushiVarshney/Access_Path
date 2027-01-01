@@ -20,7 +20,7 @@ export default function HomePage({isLoggedIn , setIsLoggedIn}) {
     return(
         <div>
         <NavBar isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn}/>
-        <div style={{height:"3000px" , backgroundColor:"#f2f6f8"}}>
+        <div style={{height:"3200px" , backgroundColor:"#f2f6f8"}}>
             <Hero>
             <Location setRoutes={setRoutes} preferences={preferences}  isLoggedIn={isLoggedIn} setPreferences={setPreferences} setJourney={setJourney} setHandleJourney={setHandleJourney} setSelectedRoute={setSelectedRoute} />
             </Hero>

@@ -1,8 +1,15 @@
 import "./Map.css";
 import "leaflet/dist/leaflet.css";
-import {MapContainer , TileLayer,GeoJSON , Marker,Popup,useMap} from "react-leaflet";
-import L from "leaflet"
-import {useState,useRef , useEffect} from "react";
+import {
+    MapContainer,
+    TileLayer,
+    GeoJSON,
+    Marker,
+    Popup,
+    useMap
+} from "react-leaflet";
+import L from "leaflet";
+import { useState, useRef, useEffect } from "react";
 
 const createPinIcon = (color) => L.divIcon({
     className: "custom-map-pin",
@@ -16,15 +23,13 @@ const createPinIcon = (color) => L.divIcon({
                 stroke="white"
                 stroke-width="2"
             />
-            <circle cx="19" cy="18" r="6"
-                    fill="white"/>
+            <circle cx="19" cy="18" r="6" fill="white"/>
         </svg>
     `,
     iconSize: [38, 48],
     iconAnchor: [19, 46],
     popupAnchor: [0, -46]
 });
-
 
 const destinationIcon = createPinIcon("#dc2626");
 
@@ -59,123 +64,83 @@ function FollowUser({ currentPosition }) {
     return null;
 }
 
-export default function Map({routes,selectedRoute}) {
-    const [currentPosition , setCurrentPosition] = useState(null);
-    const [isNavigating , setIsNavigating] = useState(false);
+export default function Map({ routes, selectedRoute }) {
+
+    const [currentPosition, setCurrentPosition] = useState(null);
+    const [isNavigating, setIsNavigating] = useState(false);
     const watchId = useRef(null);
-  
-  
 
-const startNavigation = () => {
+    const startNavigation = () => {
 
-    if (!navigator.geolocation) {
-        alert("Geolocation is not supported by your browser.");
-        return;
-    }
-
-    watchId.current = navigator.geolocation.watchPosition(
-     (position) => {
-    const newPosition = [
-        position.coords.latitude,
-        position.coords.longitude
-    ];
-
-    console.log("GPS POSITION:", newPosition);
-
-    setCurrentPosition(newPosition);
-    setIsNavigating(true);
-
-    
-},
-        (error) => {
-            console.log("GPS Error:", error.message);
-            alert("Unable to access your location. Please allow location permission.");
-        },
-        {
-            enableHighAccuracy: true,
-            maximumAge: 1000,
-            timeout: 10000
+        if (!navigator.geolocation) {
+            alert("Geolocation is not supported by your browser.");
+            return;
         }
-    );
-};
 
+        watchId.current = navigator.geolocation.watchPosition(
+            (position) => {
+                const newPosition = [
+                    position.coords.latitude,
+                    position.coords.longitude
+                ];
 
-const stopNavigation = () => {
+                console.log("GPS POSITION:", newPosition);
 
-    if (watchId.current !== null) {
-        navigator.geolocation.clearWatch(watchId.current);
-        watchId.current = null;
-    }
+                setCurrentPosition(newPosition);
+                setIsNavigating(true);
+            },
+            (error) => {
+                console.log("GPS Error:", error.message);
+                alert("Unable to access your location. Please allow location permission.");
+            },
+            {
+                enableHighAccuracy: true,
+                maximumAge: 1000,
+                timeout: 10000
+            }
+        );
+    };
 
-    setIsNavigating(false);
-   
-};
-useEffect(() => {
-    stopNavigation();
-    setCurrentPosition(null);
-}, [routes, selectedRoute]);
+    const stopNavigation = () => {
 
+        if (watchId.current !== null) {
+            navigator.geolocation.clearWatch(watchId.current);
+            watchId.current = null;
+        }
 
+        setIsNavigating(false);
+    };
 
-    console.log("MAP COMPONENT RENDERED.");
-    console.log("ROUTES RECEIVED : " , routes);
+    useEffect(() => {
+        stopNavigation();
+        setCurrentPosition(null);
+    }, [routes, selectedRoute]);
+
     const activeRoute =
-    routes.find((route, index) => selectedRoute === index + 1)
-    || routes[0];
+        routes.find((route, index) => selectedRoute === index + 1)
+        || routes[0];
 
-const coordinates = activeRoute?.geometry?.coordinates;
-console.log("ACTIVE ROUTE:", activeRoute);
-console.log("GEOMETRY:", activeRoute?.geometry);
-console.log("COORDINATES:", coordinates);
+    const coordinates = activeRoute?.geometry?.coordinates;
 
-const lineCoordinates = coordinates
-    ? (Array.isArray(coordinates[0][0])
-        ? coordinates.flat()
-        : coordinates)
-    : [];
+    const lineCoordinates = coordinates
+        ? (Array.isArray(coordinates[0][0])
+            ? coordinates.flat()
+            : coordinates)
+        : [];
 
+    const destinationPosition = lineCoordinates.length > 0
+        ? [
+            lineCoordinates[lineCoordinates.length - 1][1],
+            lineCoordinates[lineCoordinates.length - 1][0]
+        ]
+        : null;
 
-
-const destinationPosition = lineCoordinates.length > 0
-    ? [
-        lineCoordinates[lineCoordinates.length - 1][1],
-        lineCoordinates[lineCoordinates.length - 1][0]
-      ]
-    : null;
     const startPosition = lineCoordinates.length > 0
-    ? [
-        lineCoordinates[0][1],
-        lineCoordinates[0][0]
-      ]
-    : null;
-
-    console.log("Selected route : " , selectedRoute);
-console.log("Total route : " , routes.length);
-
-    return(
-        <div className="map-section">
-            
-            
-            <MapContainer
-    center={[23.2599, 77.4126]}
-    zoom={13}
-    scrollWheelZoom={true}
-    zoomAnimation={false}
-    fadeAnimation={false}
-    markerZoomAnimation={false}
-    className="map-container"
->
-                <TileLayer
-    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-    url="https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5xgf_1_27f75db7df5ead6c6810e49e"
-/>
-                {isNavigating && currentPosition && (
-    <FollowUser currentPosition={currentPosition} />
-)}
-
-
-
-   {routes.map((route, index) => {
+        ? [
+            lineCoordinates[0][1],
+            lineCoordinates[0][0]
+        ]
+        : null;
 
     const routeColors = [
         "#d51d1d",
@@ -185,78 +150,108 @@ console.log("Total route : " , routes.length);
         "#db2777"
     ];
 
-    const isRouteSelected = selectedRoute !== null &&
-                            selectedRoute !== undefined;
-
-    // Before selection: show all routes in different colours
-    // After selection: show only selected route in blue
-    if (isRouteSelected && selectedRoute !== index + 1) {
-        return null;
-    }
+    const isRouteSelected =
+        selectedRoute !== null &&
+        selectedRoute !== undefined;
 
     return (
-        <GeoJSON
-            key={index}
-            data={route.geometry}
-            style={{
-                color: isRouteSelected
-                    ? "#2563eb"
-                    : routeColors[index % routeColors.length],
-                weight: 6,
-                opacity: 1
-            }}
-        />
-    );
-})}
+        <div className="map-section">
 
-{startPosition && (
-    <Marker position={startPosition} icon={currentLocationIcon}>
-        <Popup>Starting Point</Popup>
-    </Marker>
-)}
-
-
-{destinationPosition && (
-    <Marker position={destinationPosition} icon={destinationIcon}>
-        <Popup>Destination</Popup>
-    </Marker>
-)}
-
-
-            </MapContainer>
-            <div style={{ position: "relative" }}>
-    <MapContainer /* keep your props as they are */>
-        {/* keep everything inside as it is */}
-    </MapContainer>
-
-    <div style={{
-        position: "absolute", top: 10, right: 10, zIndex: 1000,
-        background: "white", color: "black", padding: "8px 12px",
-        borderRadius: 8, boxShadow: "0 2px 6px rgba(0,0,0,0.3)"
-    }}>
-        {routes.map((_, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{
-                    width: 20, height: 5,
-                    background: ["#d51d1d", "#16a34a", "#f97316"][i]
-                }} />
-                Route {i + 1}
+            {/* Compact Route Legend */}
+            <div className="route-legend">
+                {routes.map((_, i) => (
+                    <div className="legend-item" key={i}>
+                        <span
+                            className="legend-line"
+                            style={{
+                                backgroundColor: routeColors[i % routeColors.length]
+                            }}
+                        />
+                        <span>Route {i + 1}</span>
+                    </div>
+                ))}
             </div>
-        ))}
-    </div>
-</div>
 
-            <div className="navigation-controls">
-    {!isNavigating ? (
-        <button onClick={startNavigation}>
-            Start Navigation
-        </button>
-    ) : (
-        <button onClick={stopNavigation}>
-            End Navigation
-        </button>
-    )}
-</div>
+            {/* Map and Navigation Button */}
+            <div className="map-wrapper">
+
+                <MapContainer
+                    center={[23.2599, 77.4126]}
+                    zoom={13}
+                    scrollWheelZoom={true}
+                    zoomAnimation={false}
+                    fadeAnimation={false}
+                    markerZoomAnimation={false}
+                    className="map-container"
+                >
+                    <TileLayer
+    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    url="https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5xgf_1_27f75db7df5ead6c6810e49e"
+/>
+
+                    {isNavigating && currentPosition && (
+                        <FollowUser currentPosition={currentPosition} />
+                    )}
+
+                    {routes.map((route, index) => {
+
+                        if (
+                            isRouteSelected &&
+                            selectedRoute !== index + 1
+                        ) {
+                            return null;
+                        }
+
+                        return (
+                            <GeoJSON
+                                key={index}
+                                data={route.geometry}
+                                style={{
+                                    color: isRouteSelected
+                                        ? "#2563eb"
+                                        : routeColors[index % routeColors.length],
+                                    weight: 6,
+                                    opacity: 1
+                                }}
+                            />
+                        );
+                    })}
+
+                    {startPosition && (
+                        <Marker
+                            position={startPosition}
+                            icon={currentLocationIcon}
+                        >
+                            <Popup>Starting Point</Popup>
+                        </Marker>
+                    )}
+
+                    {destinationPosition && (
+                        <Marker
+                            position={destinationPosition}
+                            icon={destinationIcon}
+                        >
+                            <Popup>Destination</Popup>
+                        </Marker>
+                    )}
+
+
+                </MapContainer>
+
+                {/* Navigation Button */}
+                <div className="map-navigation-control">
+                    {!isNavigating ? (
+                        <button onClick={startNavigation}>
+                            Start Navigation
+                        </button>
+                    ) : (
+                        <button onClick={stopNavigation}>
+                            End Navigation
+                        </button>
+                    )}
+                </div>
+
+            </div>
         </div>
     );
 }

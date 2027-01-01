@@ -109,3 +109,88 @@
         font-size: 12px;
     }
 }
+
+.map-section {
+    width: 100%;
+}
+
+/* Compact legend above map */
+.route-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    width: fit-content;
+    padding: 8px 16px;
+    margin: 0 auto 12px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #333;
+    white-space: nowrap;
+}
+
+.legend-line {
+    width: 20px;
+    height: 4px;
+    border-radius: 4px;
+}
+
+/* Map wrapper */
+.map-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Navigation button over map */
+.map-navigation-control {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+}
+
+.map-navigation-control button {
+    background: #046a1a;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.map-navigation-control button:hover {
+    background: #035514;
+}
+
+@media (max-width: 600px) {
+    .route-legend {
+        gap: 12px;
+        padding: 7px 10px;
+    }
+
+    .legend-item {
+        font-size: 11px;
+    }
+
+    .map-navigation-control {
+        top: 10px;
+        right: 10px;
+    }
+
+    .map-navigation-control button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
