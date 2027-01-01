@@ -15,7 +15,7 @@ export default function SignupForm() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
-    const [error , setError] = useState({});
+    const [errors , setErrors] = useState({});
     const [showToast, setShowToast] = useState(false);
  const navigate = useNavigate();
     const handleSignup = async (e) => {
