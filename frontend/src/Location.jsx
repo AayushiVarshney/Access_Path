@@ -71,7 +71,7 @@ const handleSelectSuggestion = (suggestion) => {
         return;
     }
 
-    // a clicked suggestion is already a real place
+   
     if (!destinationCoordinates) {
         try {
             const res = await axios.get(`${API}/api/places`, {
@@ -124,7 +124,7 @@ const handleJourney = async () => {
         const { latitude, longitude } = position.coords;
         setCurrentPosition([latitude, longitude]);
 
-        // Use the clicked suggestion, otherwise search the typed words
+        
         let coords = destinationCoordinates;
 
         if (!coords) {
