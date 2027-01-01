@@ -1,0 +1,25 @@
+.form-label{
+    font-size:15px;
+    font-weight:500;
+}
+
+.inputWrap{ position:relative; }
+
+.fieldIcon{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#046a1a;
+    pointer-events:none;
+}
+
+.email{
+    padding:11px 12px 11px 45px !important;
+    border-radius:12px !important;
+}
+
+.email:focus{
+    border-color:#0a8f3c !important;
+    box-shadow:0 0 0 3px rgba(10,143,60,0.15) !important;
+}

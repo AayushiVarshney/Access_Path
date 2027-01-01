@@ -1,0 +1,12 @@
+.access{
+    border-radius:14px;
+    border:2px solid #75ef84;
+    background-color:rgba(183,240,179,0.36);
+    padding:18px;
+}
+
+.accesss{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+    gap:10px;
+}

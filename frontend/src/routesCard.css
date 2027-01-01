@@ -1,0 +1,244 @@
+.route-card.btn:hover{
+width:350px;
+  height:80px;
+  border-radius: 15px;
+  background-color: #4ce983;
+}
+
+.route-card.selected , .route-card.selected.click {
+  width:350px;
+  height:80px;
+    border: 2px solid #048c26;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
+   background-color: #4ce983;
+    position:absolute;
+  
+  top:1060px
+}
+.route-badge {
+    display: inline-block;
+    background-color: #f38b63;
+    color: #ffffff;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    margin: 0px;
+    font-weight: 600;
+}
+
+.match-badge {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #287a3d;
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin: 5px;
+    font-size: 12px;
+}
+
+.unavailable-preferences {
+    margin-top: 10px;
+    color: #777;
+    font-size: 13px;
+}
+
+.info h3{
+  font-size:20px !important;
+  font-weight:bold;
+  color:black !important
+}
+
+.info p{
+  font-size:15px !important;
+  margin-left:40px;
+}
+
+.unavailable-preferences span {
+    display: block;
+    margin-top: 4px;
+}
+
+.route-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.route-header h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.recommended-badge {
+  background: #76e79d;
+  color: #166534;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.route-info {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.route-info h2,
+.route-info h3 {
+  margin: 0;
+  color: #166534;
+}
+
+.route-info h2 {
+  font-size: 23px;
+}
+
+.route-info h3 {
+  font-size: 17px;
+}
+
+.route-info p {
+  font-size: 11px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.preference-section {
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.preference-section h4 {
+  margin-bottom: 12px;
+}
+
+.preference-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.status {
+  padding: 4px 8px;
+  border-radius: 15px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.status.satisfied {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.unknown {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status.not-satisfied {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.select-route-btn {
+  width: 100%;
+  padding: 11px;
+  margin-top: 15px;
+  background: #166534;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.select-route-btn:hover {
+  background: #14532d;
+}
+
+
+/* Main route card */
+.route-card {
+    background: white;
+    border: 1px solid #dce5e1;
+    border-radius: 15px;
+    padding: 22px;
+    width: 100%;
+    max-width: 400px;
+    height: 450px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* Select Route button */
+.select-route-btn {
+    width: 100%;
+    min-height: 65px;
+    border-radius: 15px;
+    border: 2px solid #059b3a;
+    color: #038631;
+    background: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.select-route-btn:hover {
+    background-color: #4ce983;
+}
+
+/* Selected button */
+.select-route-btn.selected {
+    border: 2px solid #048c26;
+    background-color: #4ce983;
+    color: #056b29;
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+    .route-card {
+        width: 100%;
+        max-width: 100%;
+        height: 450px;
+        padding: 18px;
+    }
+
+    .select-route-btn {
+        width: 100%;
+        min-height: 55px;
+        font-size: 14px;
+    }
+
+    .route-info {
+        gap: 5px;
+    }
+}
+
+/* Laptop and tablet screens */
+@media (min-width: 601px) {
+    .route-card {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+.route-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.route-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}

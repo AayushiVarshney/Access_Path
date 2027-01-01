@@ -1,0 +1,30 @@
+.login > div{
+    width:100% !important;
+    max-width:540px;
+}
+
+.login h1{
+    font-size:42px;
+    font-weight:800;
+    line-height:1.2;
+    color:#10291b;
+}
+
+.dot{
+    height:12px;
+    width:12px;
+    margin-top:6px;
+    border-radius:50%;
+    background:#038142;
+    box-shadow:0 0 10px 3px rgba(38,240,2,0.6);
+}
+
+.desc{
+    color:#56615a;
+    font-size:17px;
+}
+
+@media (max-width:480px){
+    .login h1{ font-size:28px; }
+    .desc{ font-size:14px; }
+}

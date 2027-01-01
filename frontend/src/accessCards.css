@@ -1,0 +1,61 @@
+.checkbox .form-check{
+    /* margin-left:120px;
+    margin-top:10px; */
+    margin:0;
+    padding-left:0;
+    min-height:auto;
+}
+
+.checkbox .form-check-input{
+    margin:0;
+    float:none;
+    border:2px solid rgb(101, 240, 99)
+}
+
+.checkbox .form-check-input:active{
+    border:2px solid rgb(15, 190, 12);
+    background-color:rgb(29, 114, 3);
+     box-shadow:none !important;
+    outline:none !important;
+}
+.checkbox .form-check-input:checked{
+    border:2px solid rgb(15, 190, 12);
+    box-shadow:none !important;
+    outline:none !important;
+    background-color:rgb(29, 114, 3)
+}
+
+.checkbox .form-check-input:focus,
+.checkbox .form-check-input:active,
+.checkbox .form-check-input:checked:focus,
+.checkbox .form-check-input:not(:checked):focus{
+    box-shadow:none;
+    outline:none;
+     border:2px solid rgb(15, 190, 12);
+}
+
+.accessCard{
+    min-height:70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:12px 14px;
+    background:white;
+    border-radius:10px;
+}
+
+.accessCard > div:first-child{
+    align-items:center;
+    gap:12px;
+    min-width:0;
+}
+
+.accessCard .icon{ font-size:30px; line-height:1; flex-shrink:0; }
+
+.accessCard .title{
+    margin:0;
+    font-size:15px;
+    font-weight:500;
+    line-height:1.3;
+}
