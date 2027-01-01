@@ -118,10 +118,11 @@ navigate("/");
     }}
 />
 
-<Form.Control.Feedback type="invalid">
+
+                </div>
+                <Form.Control.Feedback type="invalid">
     {errors.name}
 </Form.Control.Feedback>
-                </div>
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -140,10 +141,11 @@ navigate("/");
     }}
 />
 
-<Form.Control.Feedback type="invalid">
+
+                </div>
+                <Form.Control.Feedback type="invalid">
     {errors.email}
 </Form.Control.Feedback>
-                </div>
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -162,10 +164,11 @@ navigate("/");
     }}
 />
 
-<Form.Control.Feedback type="invalid">
+
+                </div>
+                <Form.Control.Feedback type="invalid">
     {errors.password}
 </Form.Control.Feedback>
-                </div>
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -184,10 +187,11 @@ navigate("/");
     }}
 />
 
-<Form.Control.Feedback type="invalid">
+
+                </div>
+                <Form.Control.Feedback type="invalid">
     {errors.confirmPassword}
 </Form.Control.Feedback>
-                </div>
             </Form.Group>
 
             <Button variant="success" type="submit">Signup</Button>
